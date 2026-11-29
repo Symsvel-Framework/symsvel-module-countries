@@ -27,7 +27,7 @@ const copy = {
 };
 export type CountryCopy = typeof copy.fr;
 export function countryCopy(locale: string | null): CountryCopy {
-  const source = locale?.toLowerCase().startsWith('en') ? copy.en : copy.fr;
+  const source = locale?.trim().toLowerCase().replace(/_/g, '-').split('-')[0] === 'fr' ? copy.fr : copy.en;
   return Object.fromEntries(Object.entries(source).map(([key, value]) =>
     [key, generatedTranslation(locale, 'bo.countries.' + key) ?? value])) as CountryCopy;
 }
