@@ -24,7 +24,7 @@
   let limit = $state<PageSize>(20);
   let error = $state('');
   let notice = $state('');
-  const locale = $derived($uiLanguage ?? (typeof navigator === 'undefined' ? 'fr' : navigator.language));
+  const locale = $derived($uiLanguage ?? (typeof navigator === 'undefined' ? 'en' : navigator.language));
   const t = $derived(countryCopy(locale));
   const filtered = $derived(filterCountries(countries, search, sortOrder === 'desc', locale));
   const visible = $derived(filtered.slice((page - 1) * limit, page * limit));
