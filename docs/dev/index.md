@@ -90,3 +90,9 @@ Les écrans du module lisent le nom public via `getProjectBrand()` du BO et affi
 ## English interface fallback (2026-11-29)
 
 Native French and English copy follows the requested normalized language, with English for unsupported locales. Module-owned dictionary keys and generated project overrides retain their priority. Existing stored catalog and project values are not translated or overwritten. No API contract changes. Local CT is required.
+
+## Design System BO (2026-12-29)
+
+FR : L'écran Countries utilise les classes natives de panneau et d'en-tête. Un job BO d'assemblage sur dev vérifie désormais typage, format, lint, build et tests, dont le contrat de composition. Aucun changement d'API, d'autorisations ni de libellés. Utiliser le BO natif mis à jour avant la synchronisation du module (`symsvel update bo`, puis `symsvel update`). CT visuel clair/sombre et responsive requis.
+
+EN: Countries uses native panel and heading classes. A BO dev assembly job now checks types, formatting, lint, build and tests, including the composition contract. No API, permission or UI text changes. Update the native BO before synchronizing the module (`symsvel update bo`, then `symsvel update`). Light/dark and responsive visual crash tests are required.

@@ -86,14 +86,14 @@
 </script>
 
 <svelte:head><title>{t.title} | {$brandName} BO</title></svelte:head>
-<div class="countries-page">
-  <header class="page-heading">
+<div class="countries-page bo-stack bo-u-gap-5">
+  <header class="page-heading bo-cluster bo-u-between bo-u-gap-3">
     <div><h1>{t.title}</h1><p>{t.intro}</p></div>
     <Button type="button" variant="secondary" onclick={load} disabled={loading}>{t.refresh}</Button>
   </header>
   {#if error}<Alert kind="error">{error}</Alert>{/if}
   {#if notice}<Alert kind="success">{notice}</Alert>{/if}
-  <section class="panel">
+  <section class="panel bo-panel">
     <DataTable rows={visible} {columns} {actions} {loading} rowKey="iso_code" emptyMessage={t.empty}
       filters={[{ key: 'search', label: t.search, type: 'search', placeholder: t.searchHint }]}
       filterValues={{ search }}
@@ -109,10 +109,7 @@
 </div>
 
 <style>
-  .countries-page { max-width: 1200px; margin: auto; display: grid; gap: 20px; }
-  .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .countries-page { max-width: 1200px; margin: auto; }
   .page-heading h1 { margin: 0; }
   .page-heading p { color: var(--bo-muted); }
-  .panel { padding: 24px; background: var(--bo-surface); color: var(--bo-text);
-    border: 1px solid var(--bo-border); border-radius: 14px; min-width: 0; }
 </style>

@@ -29,3 +29,50 @@ jobs:
       - run: composer install --no-interaction --prefer-dist
       - run: composer audit --locked
       - run: composer qa
+
+  bo-integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout countries module
+        uses: actions/checkout@v4
+      - name: Checkout BO host on dev
+        uses: actions/checkout@v4
+        with:
+          repository: Symsvel-Framework/symsvel-bo
+          ref: dev
+          path: assembled-bo
+          token: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: assembled-bo/package-lock.json
+      - name: Assemble countries routes like Tooling
+        run: |
+          mkdir -p assembled-bo/src/lib/modules/countries/routes/countries
+          mkdir -p assembled-bo/src/routes/countries
+          cp bo/src/lib/modules/countries/*.ts assembled-bo/src/lib/modules/countries/
+          cp bo/tests/design-system.test.ts assembled-bo/src/lib/modules/countries/design-system.test.ts
+          cp bo/src/routes/countries/+page.svelte assembled-bo/src/lib/modules/countries/routes/countries/+page.svelte
+          cat > assembled-bo/src/routes/countries/+page.svelte <<'ROUTE'
+          <script lang="ts">
+            import ModulePage from '#lib/modules/countries/routes/countries/+page.svelte';
+          </script>
+          <ModulePage />
+          ROUTE
+      - name: Install BO dependencies
+        working-directory: assembled-bo
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium and Ubuntu dependencies
+        working-directory: assembled-bo
+        run: npx playwright install --with-deps chromium
+      - name: Format assembled BO (same convention as BO CI)
+        working-directory: assembled-bo
+        run: npm run format
+      - name: Validate assembled BO types, style, build and tests
+        working-directory: assembled-bo
+        run: |
+          npm run check
+          npm run lint
+          npm run build
+          npm run test:unit -- --run
