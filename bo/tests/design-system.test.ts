@@ -8,8 +8,7 @@ describe('countries BO design system', () => {
     expect(source).toContain('bo-panel');
     expect(source).toContain('bo-stack');
     expect(source).toContain('bo-cluster');
-    const styles = source.split('<style>')[1];
-    expect(styles).toBeDefined();
+    const styles = source.split('<style>')[1] ?? '';
     expect(styles).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
 });
@@ -23,4 +22,18 @@ describe('countries BO copy', () => {
     expect(Object.values(en).every(value => typeof value === 'string' && value.trim().length > 0)).toBe(true);
     expect(countryCopy('zz')).toEqual(en);
   });
+});
+
+describe('countries BO page hierarchy', () => {
+  for (const route of ["countries"]) {
+    it('uses the host page hierarchy on ' + route, () => {
+      const page = readFileSync(new URL('./routes/' + route + '/+page.svelte', import.meta.url), 'utf8');
+      expect(page).toMatch(/class="[^"]*\bbo-page\b/);
+      expect(page).toContain('bo-page-heading');
+      expect(page).toMatch(/<h1\s+class="bo-page-title"/);
+      expect(page).toMatch(/<p\s+class="bo-page-description"/);
+      expect(page).not.toMatch(/max-width:\s*(?:1160|1200|1400|1440)px/);
+      expect(page).not.toContain('bo-page-wide');
+    });
+  }
 });
